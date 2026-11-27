@@ -152,6 +152,7 @@ class RoutingTests(unittest.TestCase):
 
     def test_non_reasoning_openai_effort_allows_temperature(self):
         bridge = LLMBridge({
+            'LLMGuide.Provider': 'openai',
             'LLMGuide.OpenAI.Model': 'gpt-5.6-luna',
             'LLMGuide.OpenAI.ReasoningEffort': 'none',
         })
@@ -251,6 +252,7 @@ class RoutingTests(unittest.TestCase):
 
     def test_openai_reasoning_uses_budget_multiplier(self):
         bridge = LLMBridge({
+            'LLMGuide.Provider': 'openai',
             'LLMGuide.OpenAI.Model': 'gpt-5.6-luna',
             'LLMGuide.OpenAI.ReasoningEffort': 'medium',
             'LLMGuide.OpenAI.MaxTokensMultiplier': '4',

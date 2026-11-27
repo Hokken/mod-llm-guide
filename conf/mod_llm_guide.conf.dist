@@ -114,9 +114,12 @@ LLMGuide.MaxPendingPerPlayer = 3
 # LLM API SETTINGS (Used by Python bridge)
 ###############################################################################
 #
-# To switch models, select one provider and set that provider's Model and
-# ApiKey values. Other provider credentials may remain in the file. Restart
-# the guide bridge after changing anything in this section.
+# To switch models, set LLMGuide.Provider and LLMGuide.Model, plus that
+# provider's ApiKey (or BaseUrl for openai_compatible). Other provider
+# credentials may remain in the file. When LLMGuide.Model is empty, the
+# provider's own Model key below is used (the older per-provider layout,
+# still supported). Restart the guide bridge after changing anything in this
+# section.
 #
 # VALUE FORMAT:
 #   - Write one setting per line as: Key = value
@@ -133,38 +136,60 @@ LLMGuide.MaxPendingPerPlayer = 3
 #
 #   Anthropic:
 #     LLMGuide.Provider = anthropic
-#     LLMGuide.Anthropic.Model = claude-haiku-4-5-20251001
+#     LLMGuide.Model = claude-haiku-4-5-20251001
 #     LLMGuide.Anthropic.ApiKey = sk-ant-xxxxx
 #
 #   OpenAI GPT-5.6 Luna:
 #     LLMGuide.Provider = openai
-#     LLMGuide.OpenAI.Model = gpt-5.6-luna
+#     LLMGuide.Model = gpt-5.6-luna
 #     LLMGuide.OpenAI.ApiKey = sk-xxxxx
 #     LLMGuide.OpenAI.ReasoningEffort = none
 #
 #   Google Gemini:
 #     LLMGuide.Provider = google
-#     LLMGuide.Google.Model = gemini-3.1-flash-lite
+#     LLMGuide.Model = gemini-3.1-flash-lite
 #     LLMGuide.Google.ApiKey = AIza-xxxxx
 #
 #   OpenRouter:
 #     LLMGuide.Provider = openrouter
-#     LLMGuide.OpenRouter.Model = anthropic/claude-haiku-4.5
+#     LLMGuide.Model = anthropic/claude-haiku-4.5
 #     LLMGuide.OpenRouter.ApiKey = sk-or-v1-xxxxx
 #
 #   Local Ollama (the model must support tool/function calling):
 #     LLMGuide.Provider = ollama
-#     LLMGuide.Ollama.Model = qwen3:8b
+#     LLMGuide.Model = qwen3:8b
 #     LLMGuide.Ollama.BaseUrl = http://host.docker.internal:11434
+#
+#   Any OpenAI-compatible server (llama.cpp, vLLM, LM Studio, ...; the model
+#   must support tool/function calling):
+#     LLMGuide.Provider = openai_compatible
+#     LLMGuide.Model = <model ID as your server lists it>
+#     LLMGuide.OpenAICompatible.BaseUrl = http://host.docker.internal:8080/v1
+#     (leave LLMGuide.OpenAICompatible.ApiKey empty if no key is required)
 
 #
 #   LLMGuide.Provider
 #       Which LLM provider to use:
 #       Format: one lowercase name with no quotes.
-#       Values: anthropic, openai, google, openrouter, or ollama
+#       Values: anthropic, openai, google, openrouter, ollama, or
+#       openai_compatible
 #       Default: anthropic
 #
 LLMGuide.Provider = anthropic
+
+#
+#   LLMGuide.Model
+#       Exact model ID to use with the selected provider. Do not use a display
+#       name, add quotes, or add a provider prefix except for OpenRouter.
+#       Examples per provider are listed with each provider's Model key
+#       below. Google and OpenRouter also accept the aliases listed there.
+#       Leave empty to use the selected provider's own Model key below
+#       (for example LLMGuide.OpenAI.Model).
+#       openai_compatible: required, there is no default. Use the ID exactly
+#       as your server reports it; it is sent verbatim (no aliases).
+#       Default: (empty - use the provider's Model key)
+#
+LLMGuide.Model =
 
 #
 #   LLMGuide.Anthropic.ApiKey
@@ -179,9 +204,34 @@ LLMGuide.Anthropic.ApiKey =
 #       Format: an exact Anthropic model ID with no quotes or provider prefix.
 #       Examples: claude-haiku-4-5-20251001 (fast/cheap),
 #                 claude-sonnet-4-20250514 (balanced)
+#       Used only when LLMGuide.Model is empty.
 #       Default: claude-haiku-4-5-20251001
 #
 LLMGuide.Anthropic.Model = claude-haiku-4-5-20251001
+
+#
+#   LLMGuide.Anthropic.Thinking
+#       Thinking mode sent to Anthropic models.
+#       Format: disabled, adaptive, or empty for the model default.
+#       Empty sends no thinking setting, as earlier guide versions did.
+#       Newer models such as claude-haiku-5-5 think by default, which spends
+#       the guide's answer budget before any reply text; "disabled" keeps
+#       answers fast and complete. Guide routing forces a tool call, which
+#       some models do not allow together with thinking. If a model rejects
+#       the setting, the bridge retries without it and remembers that
+#       correction for the rest of the process.
+#       Default: (empty)
+#
+LLMGuide.Anthropic.Thinking =
+
+#
+#   LLMGuide.Anthropic.MaxTokensMultiplier
+#       Multiplies the guide output token budgets for Anthropic models.
+#       Format: a number from 1 through 8, for example 1 or 1.5.
+#       Values outside that range are clamped by the bridge.
+#       Default: 1
+#
+LLMGuide.Anthropic.MaxTokensMultiplier = 1
 
 #
 #   LLMGuide.OpenAI.ApiKey
@@ -195,6 +245,7 @@ LLMGuide.OpenAI.ApiKey =
 #   LLMGuide.OpenAI.Model
 #       Format: an exact OpenAI API model ID with no quotes or provider prefix.
 #       Examples: gpt-5.6-luna (fast/cheap), gpt-4o-mini, gpt-4o
+#       Used only when LLMGuide.Model is empty.
 #       Default: gpt-4o-mini
 #
 LLMGuide.OpenAI.Model = gpt-4o-mini
@@ -237,6 +288,7 @@ LLMGuide.Google.ApiKey =
 #                 gemini-2.5-flash (fast/cheap),
 #                 gemini-3-flash-preview (frontier Flash preview)
 #       Alias accepted: gemini-3-flash
+#       Used only when LLMGuide.Model is empty.
 #       Default: gemini-3.1-flash-lite
 #
 LLMGuide.Google.Model = gemini-3.1-flash-lite
@@ -292,6 +344,7 @@ LLMGuide.OpenRouter.ApiKey =
 #       Examples: anthropic/claude-haiku-4.5 (recommended),
 #                 openai/gpt-4o-mini,
 #                 openrouter/auto
+#       Used only when LLMGuide.Model is empty.
 #       Default: anthropic/claude-haiku-4.5
 #
 LLMGuide.OpenRouter.Model = anthropic/claude-haiku-4.5
@@ -303,6 +356,39 @@ LLMGuide.OpenRouter.Model = anthropic/claude-haiku-4.5
 #       Only change this if OpenRouter changes the compatibility endpoint.
 #
 LLMGuide.OpenRouter.BaseUrl = https://openrouter.ai/api/v1
+
+#
+#   LLMGuide.OpenRouter.ReasoningEffort
+#       Optional OpenRouter reasoning effort. Leave empty to omit the
+#       reasoning object and preserve the model's default behavior.
+#       Set to "none" to explicitly disable reasoning on hybrid models; it is
+#       sent as {"reasoning": {"effort": "none"}}.
+#       Other values are passed through without validation because
+#       supported efforts vary by model (for example: low, high, xhigh).
+#       Format: an unquoted effort name supported by the routed model.
+#       Default: (empty)
+#
+LLMGuide.OpenRouter.ReasoningEffort =
+
+#
+#   LLMGuide.OpenRouter.ReasoningExclude
+#       When 1 and ReasoningEffort is set, asks OpenRouter not to return
+#       reasoning text. This does not reduce reasoning-token usage or cost.
+#       Format: 0 (include/default) or 1 (exclude).
+#       Default: 0
+#
+LLMGuide.OpenRouter.ReasoningExclude = 0
+
+#
+#   LLMGuide.OpenRouter.MaxTokensMultiplier
+#       Multiplies the guide output budgets only while reasoning is enabled
+#       (ReasoningEffort set to anything other than "none"). Reasoning
+#       tokens share the output budget, so values above 1 can prevent
+#       empty or truncated answers at higher reasoning efforts.
+#       Format: a number such as 2 or 1.5; no suffix or units.
+#       Clamped to the range 1-8. Default: 1
+#
+LLMGuide.OpenRouter.MaxTokensMultiplier = 1
 
 #
 #   LLMGuide.OpenRouter.HttpReferer
@@ -321,6 +407,42 @@ LLMGuide.OpenRouter.HttpReferer =
 LLMGuide.OpenRouter.Title =
 
 ###############################################################################
+# OPENAI-COMPATIBLE SETTINGS [BRIDGE] (only needed if Provider =
+# openai_compatible)
+###############################################################################
+#
+# Any server implementing the OpenAI Chat Completions API: local llama.cpp,
+# vLLM, LM Studio, or a hosted compatible service. The model must support
+# OpenAI-style tool/function calling. Only the base URL, API key and the
+# standard request fields are sent; no vendor-specific headers or options
+# (for example OpenRouter attribution or reasoning settings) are added.
+# LLMGuide.Model is required; the bridge refuses to start without it or
+# without the base URL.
+#
+
+#
+#   LLMGuide.OpenAICompatible.BaseUrl
+#       The server's OpenAI base URL, used exactly as written (nothing is
+#       appended). Usually ends in /v1. Required; there is no default
+#       server.
+#       Format: http://host:port/v1 without quotes, for example
+#       http://host.docker.internal:8080/v1
+#       NOTE: If the guide bridge runs in Docker and the server runs on the
+#       host machine, use host.docker.internal instead of localhost.
+#       "localhost" inside a container refers to the container itself.
+#       Default: (empty - must be configured if Provider = openai_compatible)
+#
+LLMGuide.OpenAICompatible.BaseUrl =
+
+#
+#   LLMGuide.OpenAICompatible.ApiKey
+#       API key, sent as a Bearer token. Leave empty for local servers that
+#       do not require one.
+#       Default: (empty)
+#
+LLMGuide.OpenAICompatible.ApiKey =
+
+###############################################################################
 # OLLAMA SETTINGS [BRIDGE] (only needed if Provider = ollama)
 ###############################################################################
 
@@ -332,6 +454,7 @@ LLMGuide.OpenRouter.Title =
 #       guide to retrieve reliable game data. Ollama currently ignores
 #       tool_choice on this endpoint, so the bridge falls back when optional
 #       routing returns no calls and omits tools entirely on the final round.
+#       Used only when LLMGuide.Model is empty.
 #       Default: qwen3:8b
 #
 LLMGuide.Ollama.Model = qwen3:8b

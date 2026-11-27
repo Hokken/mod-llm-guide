@@ -18,6 +18,7 @@ Setup:
 
 import argparse
 import re
+from urllib.parse import urlsplit
 import time
 import logging
 import sys
@@ -42,54 +43,82 @@ from guide_conversation import (
     encode_context, decode_context,
 )
 from llm_compat import (
-    build_chat_options,
+    create_anthropic_message,
     create_chat_completion,
     describe_model_compatibility,
-    needs_reasoning_token_multiplier,
+)
+# Provider request building shared verbatim with mod-llm-chatter.
+from llm_providers import (
+    GOOGLE_OPENAI_BASE_URL,
+    OPENROUTER_BASE_URL,
+    anthropic_request_options,
+    build_compatible_chat_request,
+    compatible_reasoning_token_multiplier,
+    openai_compatible_client_kwargs,
+    openai_compatible_target_error,
+    openrouter_headers,
+    resolve_model,
 )
 
 
-GOOGLE_OPENAI_BASE_URL = (
-    "https://generativelanguage.googleapis.com/v1beta/openai/"
-)
-OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+CONFIG_PREFIX = "LLMGuide"
 DEFAULT_OPENROUTER_MODEL = "anthropic/claude-haiku-4.5"
 DEFAULT_OLLAMA_MODEL = "qwen3:8b"
+# Built-in model per provider when neither LLMGuide.Model nor the
+# provider's own legacy model key is set. openai_compatible has none:
+# its model must name a model on the user's own server.
+DEFAULT_MODELS = {
+    "anthropic": "claude-haiku-4-5-20251001",
+    "openai": "gpt-4o-mini",
+    "google": "gemini-3.1-flash-lite",
+    "openrouter": DEFAULT_OPENROUTER_MODEL,
+    "ollama": DEFAULT_OLLAMA_MODEL,
+}
+LEGACY_MODEL_KEYS = {
+    "anthropic": "LLMGuide.Anthropic.Model",
+    "openai": "LLMGuide.OpenAI.Model",
+    "google": "LLMGuide.Google.Model",
+    "openrouter": "LLMGuide.OpenRouter.Model",
+    "ollama": "LLMGuide.Ollama.Model",
+}
 
 
-def resolve_model_alias(model_name: str) -> str:
-    """Resolve friendly model aliases to provider model IDs."""
-    normalized = (model_name or "").strip()
-    aliases = {
-        "google-2.5-flash": "gemini-2.5-flash",
-        "google2.5-flash": "gemini-2.5-flash",
-        "gemini-2.5-flash": "gemini-2.5-flash",
-        "google-3.1-flash-lite": "gemini-3.1-flash-lite",
-        "google3.1-flash-lite": "gemini-3.1-flash-lite",
-        "gemini-3.1-flash-lite": "gemini-3.1-flash-lite",
-        "google-3-flash": "gemini-3-flash-preview",
-        "google3-flash": "gemini-3-flash-preview",
-        "gemini-3-flash": "gemini-3-flash-preview",
-        "gemini-3-flash-preview": "gemini-3-flash-preview",
-        "openrouter-auto": "openrouter/auto",
-    }
-    return aliases.get(normalized.lower(), normalized)
+def server_origin(url: str) -> str:
+    """Return scheme://host[:port] of a URL for logs, or "(not set)".
+
+    User info, path, query and fragment are dropped because gateway URLs
+    can carry credentials in any of them.
+    """
+    try:
+        parts = urlsplit(str(url or "").strip())
+        host = parts.hostname
+        port = parts.port
+    except ValueError:
+        return "(invalid URL)"
+    if not parts.scheme or not host:
+        return "(not set)" if not str(url or "").strip() else "(invalid URL)"
+    if ":" in host:
+        host = f"[{host}]"
+    return f"{parts.scheme}://{host}" + (f":{port}" if port else "")
 
 
-def openrouter_headers(config: dict) -> dict:
-    """Build optional OpenRouter app-attribution headers."""
-    headers = {}
-    referer = get_config_value(
-        config, "LLMGuide.OpenRouter.HttpReferer", ""
-    ).strip()
-    title = get_config_value(
-        config, "LLMGuide.OpenRouter.Title", ""
-    ).strip()
-    if referer:
-        headers["HTTP-Referer"] = referer
-    if title:
-        headers["X-OpenRouter-Title"] = title
-    return headers
+def configured_model(config: dict, provider: str) -> tuple:
+    """Return (model, source key) for a provider.
+
+    LLMGuide.Model wins; otherwise the provider's legacy model key is
+    used; otherwise the built-in default (source None). Missing and empty
+    keys count as unset. Aliases follow the guide's rules in
+    llm_providers (Google and OpenRouter only); openai_compatible model
+    IDs are always kept verbatim.
+    """
+    keys = ["LLMGuide.Model"]
+    if provider in LEGACY_MODEL_KEYS:
+        keys.append(LEGACY_MODEL_KEYS[provider])
+    for key in keys:
+        value = str(config.get(key, "")).strip()
+        if value:
+            return resolve_model(value, provider, prefix=CONFIG_PREFIX), key
+    return DEFAULT_MODELS.get(provider, ""), None
 
 
 def convert_tools_to_openai_format(anthropic_tools: list) -> list:
@@ -196,6 +225,13 @@ logging.basicConfig(
     ]
 )
 logger = logging.getLogger(__name__)
+
+# The SDKs' HTTP clients log every request URL at INFO. Base URLs of
+# compatible gateways can carry credentials in their path, so keep only
+# their warnings and errors (as mod-llm-chatter does). httpx2 and
+# anthropic cover the Anthropic 1.x SDK.
+for _sdk_logger in ("httpx", "httpx2", "openai", "anthropic"):
+    logging.getLogger(_sdk_logger).setLevel(logging.WARNING)
 
 
 def parse_conf_file(filepath: str) -> dict:
@@ -308,51 +344,29 @@ class LLMBridge:
         self.provider = get_config_value(
             config, "LLMGuide.Provider", "anthropic"
         ).lower()
+        # Request options (token fields, reasoning, multipliers, thinking)
+        # are read from config by llm_providers under the LLMGuide prefix.
+        self.model, self.model_source = configured_model(
+            config, self.provider
+        )
         self.anthropic_key = get_config_value(config, "LLMGuide.Anthropic.ApiKey", "")
-        self.anthropic_model = get_config_value(config, "LLMGuide.Anthropic.Model", "claude-haiku-4-5-20251001")
         self.openai_key = get_config_value(config, "LLMGuide.OpenAI.ApiKey", "")
-        self.openai_model = get_config_value(config, "LLMGuide.OpenAI.Model", "gpt-4o-mini")
         self.openai_reasoning_effort = get_config_value(
             config, "LLMGuide.OpenAI.ReasoningEffort", ""
         ).strip().lower()
-        self.openai_max_tokens_multiplier = max(1.0, min(
-            get_config_float(
-                config, "LLMGuide.OpenAI.MaxTokensMultiplier", 4
-            ),
-            8.0,
-        ))
         self.google_key = get_config_value(config, "LLMGuide.Google.ApiKey", "")
-        self.google_model = resolve_model_alias(get_config_value(
-            config, "LLMGuide.Google.Model", "gemini-3.1-flash-lite"
-        ))
         self.google_base_url = get_config_value(
             config, "LLMGuide.Google.BaseUrl", GOOGLE_OPENAI_BASE_URL
         )
-        self.google_reasoning_effort = get_config_value(
-            config, "LLMGuide.Google.ReasoningEffort", "minimal"
-        ).strip().lower()
-        self.google_thinking_budget = get_config_value(
-            config, "LLMGuide.Google.ThinkingBudget", ""
-        ).strip()
-        self.google_max_tokens_multiplier = get_config_float(
-            config, "LLMGuide.Google.MaxTokensMultiplier", 1
-        )
         self.openrouter_key = get_config_value(
             config, "LLMGuide.OpenRouter.ApiKey", ""
-        )
-        self.openrouter_model = resolve_model_alias(
-            get_config_value(
-                config, "LLMGuide.OpenRouter.Model",
-                DEFAULT_OPENROUTER_MODEL,
-            )
         )
         self.openrouter_base_url = get_config_value(
             config, "LLMGuide.OpenRouter.BaseUrl",
             OPENROUTER_BASE_URL,
         )
-        self.openrouter_headers = openrouter_headers(config)
-        self.ollama_model = get_config_value(
-            config, "LLMGuide.Ollama.Model", DEFAULT_OLLAMA_MODEL
+        self.openrouter_headers = openrouter_headers(
+            config, prefix=CONFIG_PREFIX
         )
         self.ollama_base_url = get_config_value(
             config,
@@ -975,22 +989,39 @@ class LLMBridge:
 
         for round_num in range(max_tool_rounds + 1):
             # Make API call with tools
-            response = self.provider_call(client.messages.create,
-                model=self.anthropic_model,
-                max_tokens=self.routing_max_tokens if routing else self.max_tokens,
-                system=self.anthropic_system(
+            # temperature and thinking travel in extra_body (Anthropic SDK
+            # v1 rejects a temperature argument); create_anthropic_message
+            # drops either one once if a model rejects it.
+            options = anthropic_request_options(
+                self.model, self.config,
+                self.routing_max_tokens if routing else self.max_tokens,
+                temperature=0 if routing else self.temperature,
+                prefix=CONFIG_PREFIX,
+            )
+            request_kwargs = {
+                "model": self.model,
+                "max_tokens": options["max_tokens"],
+                "system": self.anthropic_system(
                     (system_prompt or self.system_prompt) + (
                         '' if routing else
                         self.tool_executor.readiness_prompt())),
-                messages=messages,
-                temperature=0 if routing else self.temperature,
-                **({"tools": CONTEXT_TOOLS if routing == 'context' else
-                    ROUTING_TOOLS if routing else GAME_TOOLS_PROVIDER,
-                    "tool_choice": {
-                        "type": "any" if routing or (round_num == 0 and
-                        requires_evidence(question) and not
-                        self.tool_executor.evidence.results) else "auto"}}
-                   if routing or round_num < max_tool_rounds else {})
+                "messages": messages,
+                "extra_body": options["extra_body"],
+            }
+            if routing or round_num < max_tool_rounds:
+                request_kwargs["tools"] = (
+                    CONTEXT_TOOLS if routing == 'context' else
+                    ROUTING_TOOLS if routing else GAME_TOOLS_PROVIDER)
+                request_kwargs["tool_choice"] = {
+                    "type": "any" if routing or (round_num == 0 and
+                    requires_evidence(question) and not
+                    self.tool_executor.evidence.results) else "auto"}
+            response = create_anthropic_message(
+                lambda **kwargs: self.provider_call(
+                    client.messages.create, **kwargs),
+                request_kwargs,
+                self.model,
+                logger,
             )
 
             usage = response.usage
@@ -1085,7 +1116,7 @@ class LLMBridge:
             client_kwargs["default_headers"] = default_headers
         client = openai.OpenAI(**client_kwargs)
         self.api_clients.append(client)
-        model = model or self.openai_model
+        model = model or self.model
 
         def invoke_chat_completion(**request_kwargs):
             return self.provider_call(
@@ -1112,19 +1143,6 @@ class LLMBridge:
         total_tokens = 0
         max_tool_rounds = 0 if routing else self.max_tool_rounds
         tools_were_used = False
-        google_thinking_config = None
-        if compatible_provider == "google" and self.google_thinking_budget:
-            try:
-                google_thinking_config = {
-                    "thinking_budget": int(
-                        self.google_thinking_budget
-                    )
-                }
-            except (TypeError, ValueError):
-                logger.warning(
-                    "Invalid LLMGuide.Google.ThinkingBudget=%r",
-                    self.google_thinking_budget,
-                )
 
         for round_num in range(max_tool_rounds + 1):
             # Make API call with tools
@@ -1138,10 +1156,18 @@ class LLMBridge:
                 else ROUTING_TOOLS_OPENAI if routing
                 else GAME_TOOLS_OPENAI
             )
-            request_kwargs = {
-                "model": model,
-                "messages": messages,
-            }
+            # Token field, temperature, reasoning and provider options
+            # (Google thinking, OpenRouter reasoning, Ollama thinking off)
+            # come from the shared builder; tools are added on top.
+            request_kwargs = build_compatible_chat_request(
+                compatible_provider,
+                model,
+                messages,
+                self.config,
+                self.routing_max_tokens if routing else self.max_tokens,
+                temperature=0 if routing else self.temperature,
+                prefix=CONFIG_PREFIX,
+            )
             ollama_final_round = (
                 compatible_provider == "ollama"
                 and not routing
@@ -1149,56 +1175,6 @@ class LLMBridge:
             )
             if not ollama_final_round:
                 request_kwargs["tools"] = tool_catalog
-            multiplier = 1.0
-            if compatible_provider == "google":
-                multiplier = max(
-                    1.0,
-                    min(self.google_max_tokens_multiplier, 8.0),
-                )
-            elif (
-                compatible_provider == "openai"
-                and needs_reasoning_token_multiplier(
-                    compatible_provider,
-                    model,
-                    self.openai_reasoning_effort,
-                )
-            ):
-                multiplier = self.openai_max_tokens_multiplier
-            request_kwargs.update(build_chat_options(
-                compatible_provider,
-                model,
-                int(
-                    (self.routing_max_tokens if routing else self.max_tokens)
-                    * multiplier
-                ),
-                temperature=0 if routing else self.temperature,
-                reasoning_effort=(
-                    self.openai_reasoning_effort
-                    if compatible_provider == "openai" else None
-                ),
-            ))
-            if compatible_provider == "google":
-                if google_thinking_config:
-                    request_kwargs["extra_body"] = {
-                        "extra_body": {
-                            "google": {
-                                "thinking_config": (
-                                    google_thinking_config
-                                ),
-                            },
-                        },
-                    }
-                elif (
-                    self.google_reasoning_effort
-                    and self.google_reasoning_effort
-                    not in ("0", "none", "off", "disabled")
-                ):
-                    request_kwargs["reasoning_effort"] = (
-                        self.google_reasoning_effort
-                    )
-            elif compatible_provider == "ollama":
-                if self.ollama_disable_thinking:
-                    request_kwargs["reasoning_effort"] = "none"
             if compatible_provider != "ollama":
                 request_kwargs["tool_choice"] = (
                     "required" if routing or (
@@ -1215,8 +1191,10 @@ class LLMBridge:
                 model,
                 logger,
                 reasoning_token_multiplier=(
-                    self.openai_max_tokens_multiplier
-                    if compatible_provider == "openai" else 1
+                    compatible_reasoning_token_multiplier(
+                        compatible_provider, self.config,
+                        prefix=CONFIG_PREFIX,
+                    )
                 ),
             )
 
@@ -1287,7 +1265,7 @@ class LLMBridge:
             system_prompt,
             memories_recent,
             api_key=self.google_key,
-            model=self.google_model,
+            model=self.model,
             base_url=self.google_base_url,
             compatible_provider="google",
             routing=routing,
@@ -1303,7 +1281,7 @@ class LLMBridge:
             system_prompt,
             memories_recent,
             api_key=self.openrouter_key,
-            model=self.openrouter_model,
+            model=self.model,
             base_url=self.openrouter_base_url,
             default_headers=self.openrouter_headers,
             compatible_provider="openrouter",
@@ -1323,9 +1301,32 @@ class LLMBridge:
             system_prompt,
             memories_recent,
             api_key="ollama",
-            model=self.ollama_model,
+            model=self.model,
             base_url=base_url,
             compatible_provider="ollama",
+            routing=routing,
+        )
+
+    def call_openai_compatible(
+        self, question: str, system_prompt: str = None,
+        memories_recent: list = None, routing: bool = False,
+    ) -> tuple:
+        """Call a generic OpenAI-compatible server (llama.cpp, vLLM, ...).
+
+        Only the configured base URL, key and verbatim model are sent:
+        no vendor headers or vendor request options.
+        """
+        client = openai_compatible_client_kwargs(
+            self.config, prefix=CONFIG_PREFIX
+        )
+        return self.call_openai(
+            question,
+            system_prompt,
+            memories_recent,
+            api_key=client["api_key"],
+            model=self.model,
+            base_url=client["base_url"],
+            compatible_provider="openai_compatible",
             routing=routing,
         )
 
@@ -1352,6 +1353,10 @@ class LLMBridge:
             )
         elif self.provider == "ollama":
             return self.call_ollama(
+                question, system_prompt, memories_recent, routing=routing
+            )
+        elif self.provider == "openai_compatible":
+            return self.call_openai_compatible(
                 question, system_prompt, memories_recent, routing=routing
             )
         else:
@@ -1585,10 +1590,20 @@ class LLMBridge:
                 )
                 return False
         elif self.provider == "ollama":
-            if not self.ollama_model:
+            if not self.model:
                 logger.error(
                     "Ollama model not configured "
-                    "(LLMGuide.Ollama.Model)"
+                    "(LLMGuide.Model or LLMGuide.Ollama.Model)"
+                )
+                return False
+        elif self.provider == "openai_compatible":
+            error = openai_compatible_target_error(
+                self.config, "LLMGuide.Model", prefix=CONFIG_PREFIX
+            )
+            if error:
+                logger.error(
+                    "Provider 'openai_compatible' is not configured: %s",
+                    error,
                 )
                 return False
         else:
@@ -1599,17 +1614,7 @@ class LLMBridge:
 
     def active_model(self) -> str:
         """Return the configured model for the active provider."""
-        if self.provider == "anthropic":
-            return self.anthropic_model
-        if self.provider == "openai":
-            return self.openai_model
-        if self.provider == "google":
-            return self.google_model
-        if self.provider == "openrouter":
-            return self.openrouter_model
-        if self.provider == "ollama":
-            return self.ollama_model
-        return "(unknown)"
+        return self.model or "(unknown)"
 
     def run_request(self, request):
         """Isolate mutable player/tool state and serialize each character."""
@@ -1637,9 +1642,20 @@ class LLMBridge:
         logger.info("=" * 60)
         logger.info("LLM Bridge for mod-llm-guide starting...")
         logger.info(f"Provider: {self.provider}")
-        logger.info(f"Model: {self.active_model()}")
+        logger.info(
+            "Model: %s (%s)", self.active_model(),
+            self.model_source
+            or ("built-in default" if self.model else "not set"),
+        )
+        if self.provider == "openai_compatible":
+            logger.info(
+                "OpenAI-compatible server: %s",
+                server_origin(openai_compatible_client_kwargs(
+                    self.config, prefix=CONFIG_PREFIX
+                )["base_url"]),
+            )
         if self.provider in (
-            "openai", "google", "openrouter", "ollama"
+            "openai", "google", "openrouter", "ollama", "openai_compatible"
         ):
             logger.info(
                 "Model compatibility: %s",

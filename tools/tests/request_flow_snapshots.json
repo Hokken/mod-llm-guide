@@ -1,0 +1,2704 @@
+{
+  "anthropic/default/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "claude-haiku-4-5-20251001",
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "sha256:a2c4dfaeaeb2d5d5:3146",
+              "type": "text"
+            },
+            {
+              "text": "\nPlayer: test",
+              "type": "text"
+            }
+          ],
+          "temperature": 0.7,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": "sha256:d3cfff41b6a89bff:30 tools"
+        },
+        "headers": {
+          "x-api-key": "test-anthropic"
+        },
+        "url": "POST https://api.anthropic.com/v1/messages"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "anthropic/default/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "claude-haiku-4-5-20251001",
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "sha256:edc34ca357badfc6:1767",
+              "type": "text"
+            },
+            {
+              "text": "\nConversation data:\n[]",
+              "type": "text"
+            }
+          ],
+          "temperature": 0,
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": "sha256:5918d62d5281e42c:1 tools"
+        },
+        "headers": {
+          "x-api-key": "test-anthropic"
+        },
+        "url": "POST https://api.anthropic.com/v1/messages"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "anthropic/default/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "claude-haiku-4-5-20251001",
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "sha256:e85d6917a061b960:1551",
+              "type": "text"
+            },
+            {
+              "text": " Select at most 3 calls.",
+              "type": "text"
+            }
+          ],
+          "temperature": 0,
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": "sha256:fa353365e88df110:31 tools"
+        },
+        "headers": {
+          "x-api-key": "test-anthropic"
+        },
+        "url": "POST https://api.anthropic.com/v1/messages"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "anthropic/default/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "claude-haiku-4-5-20251001",
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "sha256:a2c4dfaeaeb2d5d5:3146",
+              "type": "text"
+            },
+            {
+              "text": "\nPlayer: test",
+              "type": "text"
+            }
+          ],
+          "temperature": 0.7,
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": "sha256:d3cfff41b6a89bff:30 tools"
+        },
+        "headers": {
+          "x-api-key": "test-anthropic"
+        },
+        "url": "POST https://api.anthropic.com/v1/messages"
+      },
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": [
+                {
+                  "id": "toolu_1",
+                  "input": {
+                    "npc_name": "Hogger"
+                  },
+                  "name": "find_npc",
+                  "type": "tool_use"
+                }
+              ],
+              "role": "assistant"
+            },
+            {
+              "content": [
+                {
+                  "content": "Hogger is in Elwynn Forest.",
+                  "tool_use_id": "toolu_1",
+                  "type": "tool_result"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "claude-haiku-4-5-20251001",
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "sha256:a2c4dfaeaeb2d5d5:3146",
+              "type": "text"
+            },
+            {
+              "text": "\nPlayer: test",
+              "type": "text"
+            }
+          ],
+          "temperature": 0.7
+        },
+        "headers": {
+          "x-api-key": "test-anthropic"
+        },
+        "url": "POST https://api.anthropic.com/v1/messages"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "anthropic/model-haiku-verbatim/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "haiku",
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "sha256:a2c4dfaeaeb2d5d5:3146",
+              "type": "text"
+            },
+            {
+              "text": "\nPlayer: test",
+              "type": "text"
+            }
+          ],
+          "temperature": 0.7,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": "sha256:d3cfff41b6a89bff:30 tools"
+        },
+        "headers": {
+          "x-api-key": "test-anthropic"
+        },
+        "url": "POST https://api.anthropic.com/v1/messages"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "anthropic/model-haiku-verbatim/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "haiku",
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "sha256:edc34ca357badfc6:1767",
+              "type": "text"
+            },
+            {
+              "text": "\nConversation data:\n[]",
+              "type": "text"
+            }
+          ],
+          "temperature": 0,
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": "sha256:5918d62d5281e42c:1 tools"
+        },
+        "headers": {
+          "x-api-key": "test-anthropic"
+        },
+        "url": "POST https://api.anthropic.com/v1/messages"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "anthropic/model-haiku-verbatim/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "haiku",
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "sha256:e85d6917a061b960:1551",
+              "type": "text"
+            },
+            {
+              "text": " Select at most 3 calls.",
+              "type": "text"
+            }
+          ],
+          "temperature": 0,
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": "sha256:fa353365e88df110:31 tools"
+        },
+        "headers": {
+          "x-api-key": "test-anthropic"
+        },
+        "url": "POST https://api.anthropic.com/v1/messages"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "anthropic/model-haiku-verbatim/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "haiku",
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "sha256:a2c4dfaeaeb2d5d5:3146",
+              "type": "text"
+            },
+            {
+              "text": "\nPlayer: test",
+              "type": "text"
+            }
+          ],
+          "temperature": 0.7,
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": "sha256:d3cfff41b6a89bff:30 tools"
+        },
+        "headers": {
+          "x-api-key": "test-anthropic"
+        },
+        "url": "POST https://api.anthropic.com/v1/messages"
+      },
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": [
+                {
+                  "id": "toolu_1",
+                  "input": {
+                    "npc_name": "Hogger"
+                  },
+                  "name": "find_npc",
+                  "type": "tool_use"
+                }
+              ],
+              "role": "assistant"
+            },
+            {
+              "content": [
+                {
+                  "content": "Hogger is in Elwynn Forest.",
+                  "tool_use_id": "toolu_1",
+                  "type": "tool_result"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "haiku",
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "sha256:a2c4dfaeaeb2d5d5:3146",
+              "type": "text"
+            },
+            {
+              "text": "\nPlayer: test",
+              "type": "text"
+            }
+          ],
+          "temperature": 0.7
+        },
+        "headers": {
+          "x-api-key": "test-anthropic"
+        },
+        "url": "POST https://api.anthropic.com/v1/messages"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "google/alias/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3-flash-preview",
+          "reasoning_effort": "minimal",
+          "temperature": 0.7,
+          "tool_choice": "auto",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "google/alias/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3-flash-preview",
+          "reasoning_effort": "minimal",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "google/alias/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3-flash-preview",
+          "reasoning_effort": "minimal",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "google/alias/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3-flash-preview",
+          "reasoning_effort": "minimal",
+          "temperature": 0.7,
+          "tool_choice": "required",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      },
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "gemini-3-flash-preview",
+          "reasoning_effort": "minimal",
+          "temperature": 0.7,
+          "tool_choice": "none",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "google/default/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "reasoning_effort": "minimal",
+          "temperature": 0.7,
+          "tool_choice": "auto",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "google/default/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "reasoning_effort": "minimal",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "google/default/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "reasoning_effort": "minimal",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "google/default/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "reasoning_effort": "minimal",
+          "temperature": 0.7,
+          "tool_choice": "required",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      },
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "reasoning_effort": "minimal",
+          "temperature": 0.7,
+          "tool_choice": "none",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "google/effort-none/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.7,
+          "tool_choice": "auto",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "google/effort-none/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "google/effort-none/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "google/effort-none/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.7,
+          "tool_choice": "required",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      },
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.7,
+          "tool_choice": "none",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "google/multiplier-2/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "reasoning_effort": "minimal",
+          "temperature": 0.7,
+          "tool_choice": "auto",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "google/multiplier-2/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 1200,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "reasoning_effort": "minimal",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "google/multiplier-2/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 1200,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "reasoning_effort": "minimal",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "google/multiplier-2/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "reasoning_effort": "minimal",
+          "temperature": 0.7,
+          "tool_choice": "required",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      },
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "reasoning_effort": "minimal",
+          "temperature": 0.7,
+          "tool_choice": "none",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "google/thinking-budget-0/answer": {
+    "requests": [
+      {
+        "body": {
+          "extra_body": {
+            "google": {
+              "thinking_config": {
+                "thinking_budget": 0
+              }
+            }
+          },
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.7,
+          "tool_choice": "auto",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "google/thinking-budget-0/context": {
+    "requests": [
+      {
+        "body": {
+          "extra_body": {
+            "google": {
+              "thinking_config": {
+                "thinking_budget": 0
+              }
+            }
+          },
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "google/thinking-budget-0/routing": {
+    "requests": [
+      {
+        "body": {
+          "extra_body": {
+            "google": {
+              "thinking_config": {
+                "thinking_budget": 0
+              }
+            }
+          },
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "google/thinking-budget-0/tools": {
+    "requests": [
+      {
+        "body": {
+          "extra_body": {
+            "google": {
+              "thinking_config": {
+                "thinking_budget": 0
+              }
+            }
+          },
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.7,
+          "tool_choice": "required",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      },
+      {
+        "body": {
+          "extra_body": {
+            "google": {
+              "thinking_config": {
+                "thinking_budget": 0
+              }
+            }
+          },
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.7,
+          "tool_choice": "none",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-google"
+        },
+        "url": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "ollama/default/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3:8b",
+          "reasoning_effort": "none",
+          "temperature": 0.7,
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "ollama/default/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3:8b",
+          "reasoning_effort": "none",
+          "temperature": 0,
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "ollama/default/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3:8b",
+          "reasoning_effort": "none",
+          "temperature": 0,
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "ollama/default/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3:8b",
+          "reasoning_effort": "none",
+          "temperature": 0.7,
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      },
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "qwen3:8b",
+          "reasoning_effort": "none",
+          "temperature": 0.7
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "ollama/model-alias-verbatim/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "google-3-flash",
+          "reasoning_effort": "none",
+          "temperature": 0.7,
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "ollama/model-alias-verbatim/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "google-3-flash",
+          "reasoning_effort": "none",
+          "temperature": 0,
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "ollama/model-alias-verbatim/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "google-3-flash",
+          "reasoning_effort": "none",
+          "temperature": 0,
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "ollama/model-alias-verbatim/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "google-3-flash",
+          "reasoning_effort": "none",
+          "temperature": 0.7,
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      },
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "google-3-flash",
+          "reasoning_effort": "none",
+          "temperature": 0.7
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "ollama/thinking-on/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3:8b",
+          "temperature": 0.7,
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "ollama/thinking-on/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3:8b",
+          "temperature": 0,
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "ollama/thinking-on/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3:8b",
+          "temperature": 0,
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "ollama/thinking-on/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3:8b",
+          "temperature": 0.7,
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      },
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "qwen3:8b",
+          "temperature": 0.7
+        },
+        "headers": {
+          "authorization": "Bearer ollama"
+        },
+        "url": "POST http://host.docker.internal:11434/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "openai/gpt-4o-mini/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.7,
+          "tool_choice": "auto",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "openai/gpt-4o-mini/context": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "openai/gpt-4o-mini/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "openai/gpt-4o-mini/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.7,
+          "tool_choice": "required",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      },
+      {
+        "body": {
+          "max_completion_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.7,
+          "tool_choice": "none",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "openai/gpt-5.2-multiplier/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 1200,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "gpt-5.2",
+          "tool_choice": "auto",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "openai/gpt-5.2-multiplier/context": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 2400,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gpt-5.2",
+          "tool_choice": "required",
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "openai/gpt-5.2-multiplier/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 2400,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gpt-5.2",
+          "tool_choice": "required",
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "openai/gpt-5.2-multiplier/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 1200,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "gpt-5.2",
+          "tool_choice": "required",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      },
+      {
+        "body": {
+          "max_completion_tokens": 1200,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "gpt-5.2",
+          "tool_choice": "none",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "openai/model-haiku-verbatim/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "haiku",
+          "tool_choice": "auto",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "openai/model-haiku-verbatim/context": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "haiku",
+          "tool_choice": "required",
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "openai/model-haiku-verbatim/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "haiku",
+          "tool_choice": "required",
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "openai/model-haiku-verbatim/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_completion_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "haiku",
+          "tool_choice": "required",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      },
+      {
+        "body": {
+          "max_completion_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "haiku",
+          "tool_choice": "none",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openai"
+        },
+        "url": "POST https://api.openai.com/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "openrouter/alias/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "openrouter/auto",
+          "temperature": 0.7,
+          "tool_choice": "auto",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openrouter"
+        },
+        "url": "POST https://openrouter.ai/api/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "openrouter/alias/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "openrouter/auto",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openrouter"
+        },
+        "url": "POST https://openrouter.ai/api/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "openrouter/alias/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "openrouter/auto",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openrouter"
+        },
+        "url": "POST https://openrouter.ai/api/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "openrouter/alias/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "openrouter/auto",
+          "temperature": 0.7,
+          "tool_choice": "required",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openrouter"
+        },
+        "url": "POST https://openrouter.ai/api/v1/chat/completions"
+      },
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "openrouter/auto",
+          "temperature": 0.7,
+          "tool_choice": "none",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openrouter"
+        },
+        "url": "POST https://openrouter.ai/api/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  },
+  "openrouter/attribution/answer": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "hello",
+              "role": "user"
+            }
+          ],
+          "model": "anthropic/claude-haiku-4.5",
+          "temperature": 0.7,
+          "tool_choice": "auto",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openrouter",
+          "http-referer": "https://example.test",
+          "x-openrouter-title": "Snapshot"
+        },
+        "url": "POST https://openrouter.ai/api/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      2,
+      false
+    ]
+  },
+  "openrouter/attribution/context": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:c86edac07df28531:1789",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "anthropic/claude-haiku-4.5",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:602a2814f84f0bee:1 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openrouter",
+          "http-referer": "https://example.test",
+          "x-openrouter-title": "Snapshot"
+        },
+        "url": "POST https://openrouter.ai/api/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "openrouter/attribution/routing": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 600,
+          "messages": [
+            {
+              "content": "sha256:dccb5df542dbdcc9:1575",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "anthropic/claude-haiku-4.5",
+          "temperature": 0,
+          "tool_choice": "required",
+          "tools": "sha256:541f0f5fcb723230:31 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openrouter",
+          "http-referer": "https://example.test",
+          "x-openrouter-title": "Snapshot"
+        },
+        "url": "POST https://openrouter.ai/api/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "[]",
+      2,
+      false
+    ]
+  },
+  "openrouter/attribution/tools": {
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            }
+          ],
+          "model": "anthropic/claude-haiku-4.5",
+          "temperature": 0.7,
+          "tool_choice": "required",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openrouter",
+          "http-referer": "https://example.test",
+          "x-openrouter-title": "Snapshot"
+        },
+        "url": "POST https://openrouter.ai/api/v1/chat/completions"
+      },
+      {
+        "body": {
+          "max_tokens": 300,
+          "messages": [
+            {
+              "content": "sha256:5863d55495d046cf:3159",
+              "role": "system"
+            },
+            {
+              "content": "Where can I find Hogger?",
+              "role": "user"
+            },
+            {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"npc_name\": \"Hogger\"}",
+                    "name": "find_npc"
+                  },
+                  "id": "call_1",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "Hogger is in Elwynn Forest.",
+              "role": "tool",
+              "tool_call_id": "call_1"
+            }
+          ],
+          "model": "anthropic/claude-haiku-4.5",
+          "temperature": 0.7,
+          "tool_choice": "none",
+          "tools": "sha256:1c2a52c9bf1ea83d:30 tools"
+        },
+        "headers": {
+          "authorization": "Bearer test-openrouter",
+          "http-referer": "https://example.test",
+          "x-openrouter-title": "Snapshot"
+        },
+        "url": "POST https://openrouter.ai/api/v1/chat/completions"
+      }
+    ],
+    "result": [
+      "ok",
+      4,
+      true
+    ]
+  }
+}
