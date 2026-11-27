@@ -504,13 +504,14 @@ with synthetic conversations and no database writes; set
 `GUIDE_TEST_PROVIDER_CONFIG` to a bridge config to run it. These tests make
 paid API requests and are skipped by default.
 
-The model compatibility layer, `tools/llm_compat.py`, is shared with
-mod-llm-chatter: both modules ship an identical copy, so either installs on its
-own. Change both copies together; `tools/tests/test_shared_mirror.py` fails
-when they differ and is skipped when the other module is not checked out
-alongside. `tools/tests/test_request_snapshots.py` pins the first request body
-each OpenAI-compatible provider sends for routing and answers; regenerate it
-with `UPDATE_REQUEST_SNAPSHOTS=1` only for a deliberate request change.
+The model compatibility layer, `tools/llm_compat.py`, and the provider request
+builder, `tools/llm_providers.py` (not used by the guide yet), are shared with
+mod-llm-chatter: both modules ship identical copies, so either installs on its
+own. Change both copies together; `tools/tests/test_shared_mirror.py` fails when
+they differ and is skipped when the other module is not checked out alongside.
+`tools/tests/test_request_snapshots.py` pins the first request body each
+OpenAI-compatible provider sends for routing and answers; regenerate it with
+`UPDATE_REQUEST_SNAPSHOTS=1` only for a deliberate request change.
 
 Answers on every topic now target 60 words by default: a useful conclusion or
 next action, essential locations/links and brief uncertainty, not exhaustive
