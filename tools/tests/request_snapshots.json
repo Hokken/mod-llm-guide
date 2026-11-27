@@ -1,0 +1,312 @@
+{
+  "google/default": {
+    "answer": {
+      "body": {
+        "max_tokens": 300,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gemini-3.1-flash-lite",
+        "reasoning_effort": "minimal",
+        "temperature": 0.7,
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1beta/openai/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_tokens": 600,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gemini-3.1-flash-lite",
+        "reasoning_effort": "minimal",
+        "temperature": 0,
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1beta/openai/chat/completions"
+    }
+  },
+  "ollama/default": {
+    "answer": {
+      "body": {
+        "max_tokens": 300,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "qwen3:8b",
+        "reasoning_effort": "none",
+        "temperature": 0.7,
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_tokens": 600,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "qwen3:8b",
+        "reasoning_effort": "none",
+        "temperature": 0,
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openai/gpt-4o-mini/effort=empty": {
+    "answer": {
+      "body": {
+        "max_completion_tokens": 300,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-4o-mini",
+        "temperature": 0.7,
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_completion_tokens": 600,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-4o-mini",
+        "temperature": 0,
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openai/gpt-4o-mini/effort=none": {
+    "answer": {
+      "body": {
+        "max_completion_tokens": 300,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-4o-mini",
+        "temperature": 0.7,
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_completion_tokens": 600,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-4o-mini",
+        "temperature": 0,
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openai/gpt-5.2/effort=empty": {
+    "answer": {
+      "body": {
+        "max_completion_tokens": 1200,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-5.2",
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_completion_tokens": 2400,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-5.2",
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openai/gpt-5.2/effort=none": {
+    "answer": {
+      "body": {
+        "max_completion_tokens": 300,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-5.2",
+        "reasoning_effort": "none",
+        "temperature": 0.7,
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_completion_tokens": 600,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-5.2",
+        "reasoning_effort": "none",
+        "temperature": 0,
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openai/gpt-6-astra/effort=empty": {
+    "answer": {
+      "body": {
+        "max_completion_tokens": 1200,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-astra",
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_completion_tokens": 2400,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-astra",
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openai/gpt-6-astra/effort=none": {
+    "answer": {
+      "body": {
+        "max_completion_tokens": 1200,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-astra",
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_completion_tokens": 2400,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-astra",
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openai/gpt-6-luna/effort=empty": {
+    "answer": {
+      "body": {
+        "max_completion_tokens": 1200,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-luna",
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_completion_tokens": 2400,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-luna",
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openai/gpt-6-luna/effort=none": {
+    "answer": {
+      "body": {
+        "max_completion_tokens": 300,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-luna",
+        "reasoning_effort": "none",
+        "temperature": 0.7,
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_completion_tokens": 600,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-luna",
+        "reasoning_effort": "none",
+        "temperature": 0,
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openai/gpt-6-sol/effort=empty": {
+    "answer": {
+      "body": {
+        "max_completion_tokens": 1200,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-sol",
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_completion_tokens": 2400,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-sol",
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openai/gpt-6-sol/effort=none": {
+    "answer": {
+      "body": {
+        "max_completion_tokens": 300,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-sol",
+        "reasoning_effort": "none",
+        "temperature": 0.7,
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_completion_tokens": 600,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "gpt-6-sol",
+        "reasoning_effort": "none",
+        "temperature": 0,
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/v1/chat/completions"
+    }
+  },
+  "openrouter/default": {
+    "answer": {
+      "body": {
+        "max_tokens": 300,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "anthropic/claude-haiku-4.5",
+        "temperature": 0.7,
+        "tool_choice": "auto",
+        "tools": "sha256:1c2a52c9bf1ea83d"
+      },
+      "path": "/api/v1/chat/completions"
+    },
+    "routing": {
+      "body": {
+        "max_tokens": 600,
+        "messages": "sha256:a2844b1d1ef86f81",
+        "model": "anthropic/claude-haiku-4.5",
+        "temperature": 0,
+        "tool_choice": "required",
+        "tools": "sha256:541f0f5fcb723230"
+      },
+      "path": "/api/v1/chat/completions"
+    }
+  }
+}
