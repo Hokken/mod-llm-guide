@@ -328,5 +328,56 @@ class CompatibilityTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
 
 
+    def test_five_attempts_cover_every_correctable_field(self):
+        """One original request plus one correction per field."""
+        calls = []
+        errors = [
+            ProviderError(
+                "No endpoints found that can handle the requested "
+                "parameters.",
+                status_code=404,
+                body={"error": {
+                    "message": "No endpoints found that can handle the "
+                               "requested parameters.",
+                    "metadata": {
+                        "failed_routing_step": "filter_by_parameters",
+                    },
+                }},
+            ),
+            ProviderError("Unsupported parameter: temperature"),
+            ProviderError("Unsupported parameter: reasoning_effort"),
+            ProviderError("Unsupported parameter: max_tokens"),
+        ]
+
+        def operation(**kwargs):
+            calls.append(dict(kwargs))
+            if errors:
+                raise errors.pop(0)
+            return "ok"
+
+        result = create_chat_completion(
+            operation,
+            {
+                "max_tokens": 80,
+                "temperature": 0.7,
+                "reasoning_effort": "low",
+                "extra_body": {
+                    "reasoning": {"effort": "none"},
+                    "provider": {"require_parameters": True},
+                },
+            },
+            "openrouter",
+            "vendor/model",
+        )
+
+        self.assertEqual(result, "ok")
+        self.assertEqual(len(calls), 5)
+        final = calls[-1]
+        self.assertNotIn("reasoning", final["extra_body"])
+        self.assertNotIn("temperature", final)
+        self.assertNotIn("reasoning_effort", final)
+        self.assertEqual(final["max_completion_tokens"], 80)
+
+
 if __name__ == "__main__":
     unittest.main()

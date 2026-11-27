@@ -1,5 +1,20 @@
 # Changelog
 
+### 2026-11-27 - Shared Model Compatibility Layer
+
+* **Same compatibility rules as mod-llm-chatter**: `tools/llm_compat.py` is
+  now an identical copy of mod-llm-chatter's, so model fixes land in both
+  modules at once. A test keeps the two copies in sync when both modules are
+  installed.
+* **GPT-6 Luna and Sol**: with `LLMGuide.OpenAI.ReasoningEffort = none`, the
+  guide now sends `reasoning_effort = none` and the configured temperature,
+  and no longer multiplies the output budget for hidden reasoning that is
+  switched off. GPT-6 Astra and GPT-6.1 Sol keep the previous request.
+* **Better recovery from rejected parameters**: a parameter a provider
+  reports as deprecated is now dropped and the request retried, like an
+  unsupported one. Anthropic requests are unaffected.
+* No configuration or database changes.
+
 ### 2026-10-06 - LF Line Endings
 
 * **Repository**: Add `.gitattributes` forcing LF line endings, so
