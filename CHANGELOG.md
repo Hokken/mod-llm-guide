@@ -1,5 +1,38 @@
 # Changelog
 
+### 2026-11-27 - Provider Settings Shared With mod-llm-chatter
+
+* **Anthropic works with current SDKs again**: the bridge's requirements allow
+  any `anthropic` release from 0.40, so a fresh bridge start installs the
+  1.x SDK, which rejects the `temperature` argument the guide passed. Every
+  Anthropic request then failed. Temperature (and the new thinking setting)
+  are now sent the way the SDK expects; the request body is unchanged.
+* **One model key**: `LLMGuide.Model` selects the model for any provider.
+  When it is empty, the provider's own Model key is used as before, so
+  existing configurations behave exactly as they did. An empty
+  provider-specific Model key now falls back to the built-in default instead
+  of sending an empty model.
+* **Generic OpenAI-compatible servers**: `LLMGuide.Provider =
+  openai_compatible` with `LLMGuide.OpenAICompatible.BaseUrl` (and an optional
+  `ApiKey`) talks to llama.cpp, vLLM, LM Studio or any compatible service. The
+  model ID is sent verbatim and the bridge refuses to start without the model
+  or base URL.
+* **Chatter-aligned provider options**: `OpenRouter.ReasoningEffort`
+  (including `none`), `OpenRouter.ReasoningExclude`,
+  `OpenRouter.MaxTokensMultiplier`, `Anthropic.Thinking` and
+  `Anthropic.MaxTokensMultiplier`, with the same meaning as in
+  mod-llm-chatter. All are inert by default.
+* **Anthropic parameter recovery**: if an Anthropic model rejects
+  `temperature` or `thinking`, the request is retried once without it and
+  the correction is remembered, as for the other providers.
+* **Quieter, safer logs**: the bridge no longer logs the SDKs' per-request
+  "HTTP Request: POST <url>" lines, matching mod-llm-chatter, because a
+  compatible gateway's URL path can contain a secret. The openai_compatible
+  startup line shows only the server's scheme, host and port.
+* Requests are built by the shared `tools/llm_providers.py`; request-flow
+  snapshot tests prove that every existing provider configuration sends the
+  same requests as before. No database changes.
+
 ### 2026-11-27 - Shared Provider Request Builder (Not Used Yet)
 
 * **Groundwork only**: `tools/llm_providers.py`, mod-llm-chatter's provider

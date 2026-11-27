@@ -22,6 +22,14 @@ Ask a question, get an answer with clickable item/quest/spell links, all backed 
 
 See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
+### November 2026 - Provider Settings Shared With mod-llm-chatter
+
+- One `LLMGuide.Model` key, a generic `openai_compatible` provider for
+  llama.cpp, vLLM, LM Studio and similar servers, and the chatter's OpenRouter
+  reasoning and Anthropic thinking settings. Existing configurations keep
+  working unchanged.
+- The Anthropic provider works with current Anthropic Python SDKs again.
+
 ### September 2026 - Easier Model and Provider Switching
 
 - Added model-aware request compatibility for Anthropic, OpenAI, Google
@@ -170,49 +178,58 @@ not provider display names. OpenRouter IDs use `vendor/model`; Ollama IDs use
 the name and optional tag shown by `ollama list`. Leave an optional value
 empty after `=`.
 
-Unlike chatter's universal model key, the guide has one model key per
-provider. This lets users keep several provider setups in the same file and
-switch by changing only `LLMGuide.Provider` after the keys and model choices
-have been entered once.
+Provider settings use the same names and meaning as mod-llm-chatter. Choose
+the provider with `LLMGuide.Provider` and the model with `LLMGuide.Model`.
+When `LLMGuide.Model` is empty, the provider's own model key is used
+(`LLMGuide.OpenAI.Model` and so on), so existing configurations keep
+working, and you can still keep several provider setups in one file and
+switch by changing only `LLMGuide.Provider`.
 
-| Provider | Provider value | Model setting | Credential |
-|----------|----------------|---------------|------------|
+| Provider | Provider value | Model if `LLMGuide.Model` is empty | Credential |
+|----------|----------------|---------------------------------------|------------|
 | Anthropic | `anthropic` | `LLMGuide.Anthropic.Model` | `LLMGuide.Anthropic.ApiKey` |
 | OpenAI | `openai` | `LLMGuide.OpenAI.Model` | `LLMGuide.OpenAI.ApiKey` |
 | Google | `google` | `LLMGuide.Google.Model` | `LLMGuide.Google.ApiKey` |
 | OpenRouter | `openrouter` | `LLMGuide.OpenRouter.Model` | `LLMGuide.OpenRouter.ApiKey` |
 | Ollama | `ollama` | `LLMGuide.Ollama.Model` | None |
+| Any OpenAI-compatible server | `openai_compatible` | none: `LLMGuide.Model` is required | `LLMGuide.OpenAICompatible.ApiKey` (optional) and `LLMGuide.OpenAICompatible.BaseUrl` |
 
 Ready-to-copy examples (use only one provider value at a time):
 
 ```ini
 # Anthropic
 LLMGuide.Provider = anthropic
-LLMGuide.Anthropic.Model = claude-haiku-4-5-20251001
+LLMGuide.Model = claude-haiku-4-5-20251001
 LLMGuide.Anthropic.ApiKey = sk-ant-xxxxx
 
 # OpenAI Luna
 LLMGuide.Provider = openai
-LLMGuide.OpenAI.Model = gpt-5.6-luna
+LLMGuide.Model = gpt-5.6-luna
 LLMGuide.OpenAI.ApiKey = sk-xxxxx
 LLMGuide.OpenAI.ReasoningEffort = none
 LLMGuide.OpenAI.MaxTokensMultiplier = 4
 
 # Google Gemini
 LLMGuide.Provider = google
-LLMGuide.Google.Model = gemini-3.1-flash-lite
+LLMGuide.Model = gemini-3.1-flash-lite
 LLMGuide.Google.ApiKey = AIza-xxxxx
 
 # OpenRouter
 LLMGuide.Provider = openrouter
-LLMGuide.OpenRouter.Model = anthropic/claude-haiku-4.5
+LLMGuide.Model = anthropic/claude-haiku-4.5
 LLMGuide.OpenRouter.ApiKey = sk-or-v1-xxxxx
 
 # Local Ollama from a Docker bridge
 LLMGuide.Provider = ollama
-LLMGuide.Ollama.Model = qwen3:8b
+LLMGuide.Model = qwen3:8b
 LLMGuide.Ollama.BaseUrl = http://host.docker.internal:11434
 LLMGuide.Ollama.DisableThinking = 1
+
+# Any OpenAI-compatible server (llama.cpp, vLLM, LM Studio, ...)
+LLMGuide.Provider = openai_compatible
+LLMGuide.Model = your-server-model-id
+LLMGuide.OpenAICompatible.BaseUrl = http://host.docker.internal:8080/v1
+LLMGuide.OpenAICompatible.ApiKey =
 ```
 
 Restart `ac-llm-guide-bridge` after changing provider or model settings. The
@@ -226,6 +243,20 @@ temperature. Higher reasoning efforts can consume more of the output budget;
 the bridge applies `OpenAI.MaxTokensMultiplier` whenever hidden reasoning may
 be active and omits temperature when the selected model/effort does not
 support it. See the [official Luna model page](https://developers.openai.com/api/docs/models/gpt-5.6-luna).
+
+For OpenRouter hybrid reasoning models, `LLMGuide.OpenRouter.ReasoningEffort =
+none` sends `{"reasoning": {"effort": "none"}}` so the model answers without
+reasoning. Other efforts (`low`, `high`, ...) are passed through, and
+`OpenRouter.MaxTokensMultiplier` then enlarges the output budget. For
+Anthropic models that think by default, `LLMGuide.Anthropic.Thinking =
+disabled` keeps answers fast; empty sends no thinking setting.
+
+`openai_compatible` talks to any server implementing the OpenAI Chat
+Completions API. The model ID is sent exactly as written, and only the base
+URL, the optional key and the standard request fields are sent. The model must
+support OpenAI-style tool/function calling. The bridge does not start while
+`LLMGuide.Model` or `LLMGuide.OpenAICompatible.BaseUrl` is empty. From a
+Docker bridge, use `host.docker.internal` for a server on the host machine.
 
 For Ollama, first run `ollama pull <model>` on the Ollama host. A host-run
 bridge normally uses `http://localhost:11434`; a Docker bridge normally uses
@@ -535,9 +566,12 @@ Key settings in `mod_llm_guide.conf`:
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `LLMGuide.Enable` | 0 | Enable the module |
-| `LLMGuide.Provider` | anthropic | `anthropic`, `openai`, `google`, `openrouter`, or `ollama` |
+| `LLMGuide.Provider` | anthropic | `anthropic`, `openai`, `google`, `openrouter`, `ollama`, or `openai_compatible` |
+| `LLMGuide.Model` | empty | Model for the selected provider; empty uses that provider's Model key; required for `openai_compatible` |
 | `LLMGuide.Anthropic.ApiKey` | -- | Your Anthropic API key |
-| `LLMGuide.Anthropic.Model` | claude-haiku-4-5-20251001 | Exact Anthropic model ID |
+| `LLMGuide.Anthropic.Model` | claude-haiku-4-5-20251001 | Exact Anthropic model ID (used when `LLMGuide.Model` is empty) |
+| `LLMGuide.Anthropic.Thinking` | empty | `disabled`, `adaptive`, or empty to send no thinking setting |
+| `LLMGuide.Anthropic.MaxTokensMultiplier` | 1 | Output-budget multiplier for Anthropic models |
 | `LLMGuide.OpenAI.ApiKey` | -- | Your OpenAI API key |
 | `LLMGuide.OpenAI.Model` | gpt-4o-mini | Exact OpenAI API model ID, such as `gpt-5.6-luna` |
 | `LLMGuide.OpenAI.ReasoningEffort` | empty | Model default; use `none` for fast Luna requests |
@@ -550,11 +584,16 @@ Key settings in `mod_llm_guide.conf`:
 | `LLMGuide.OpenRouter.ApiKey` | -- | Your OpenRouter API key |
 | `LLMGuide.OpenRouter.Model` | anthropic/claude-haiku-4.5 | Exact `vendor/model` slug |
 | `LLMGuide.OpenRouter.BaseUrl` | https://openrouter.ai/api/v1 | OpenAI-compatible endpoint |
+| `LLMGuide.OpenRouter.ReasoningEffort` | empty | Empty omits reasoning; `none` disables it on hybrid models |
+| `LLMGuide.OpenRouter.ReasoningExclude` | 0 | `1` asks OpenRouter not to return reasoning text |
+| `LLMGuide.OpenRouter.MaxTokensMultiplier` | 1 | Output multiplier used only while reasoning is enabled |
 | `LLMGuide.OpenRouter.HttpReferer` | empty | Optional complete attribution URL |
 | `LLMGuide.OpenRouter.Title` | empty | Optional plain-text app title |
 | `LLMGuide.Ollama.Model` | qwen3:8b | Local model; must support tool/function calling |
 | `LLMGuide.Ollama.BaseUrl` | http://host.docker.internal:11434 | Local Ollama server URL |
 | `LLMGuide.Ollama.DisableThinking` | 1 | Send `reasoning_effort = none` to compatible local models |
+| `LLMGuide.OpenAICompatible.BaseUrl` | empty | Server URL used as written, usually ending in `/v1`; required for `openai_compatible` |
+| `LLMGuide.OpenAICompatible.ApiKey` | empty | Optional Bearer key for `openai_compatible` |
 | `LLMGuide.Database.Host` | localhost | Use `ac-database` for Docker |
 | `LLMGuide.Database.Name` | acore_characters | Characters database for requests and memories |
 | `LLMGuide.Database.WorldName` | acore_world | World database for game-data lookups; restart the bridge after changing |

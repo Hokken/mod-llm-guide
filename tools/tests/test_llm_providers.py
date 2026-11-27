@@ -1,8 +1,8 @@
 """Guide fallbacks of the shared llm_providers.py.
 
-llm_providers.py is mirrored from mod-llm-chatter and is not used by the
-guide yet. These checks pin the LLMGuide row of its defaults table to
-the guide's current behaviour, so adopting it later changes nothing.
+llm_providers.py is mirrored from mod-llm-chatter. These checks pin the
+LLMGuide row of its defaults table to the guide's established behaviour
+(before the guide adopted the shared file).
 """
 
 import sys
@@ -12,10 +12,23 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import llm_providers  # noqa: E402
-from llm_guide_bridge import resolve_model_alias  # noqa: E402
 
 
 GUIDE = {'prefix': 'LLMGuide'}
+# The guide's model aliases before it adopted llm_providers.py.
+GUIDE_ALIASES = {
+    'google-2.5-flash': 'gemini-2.5-flash',
+    'google2.5-flash': 'gemini-2.5-flash',
+    'gemini-2.5-flash': 'gemini-2.5-flash',
+    'google-3.1-flash-lite': 'gemini-3.1-flash-lite',
+    'google3.1-flash-lite': 'gemini-3.1-flash-lite',
+    'gemini-3.1-flash-lite': 'gemini-3.1-flash-lite',
+    'google-3-flash': 'gemini-3-flash-preview',
+    'google3-flash': 'gemini-3-flash-preview',
+    'gemini-3-flash': 'gemini-3-flash-preview',
+    'gemini-3-flash-preview': 'gemini-3-flash-preview',
+    'openrouter-auto': 'openrouter/auto',
+}
 
 
 class GuideProviderDefaultsTests(unittest.TestCase):
@@ -30,13 +43,11 @@ class GuideProviderDefaultsTests(unittest.TestCase):
             {'LLMGuide.Google.MaxTokensMultiplier': '2'}, 300, **GUIDE,
         ), 600)
 
-    def test_alias_table_matches_the_guide_resolver(self):
-        table = llm_providers.module_defaults('LLMGuide')['model_aliases']
-        for name, target in table.items():
-            with self.subTest(name=name):
-                self.assertEqual(resolve_model_alias(name), target)
-        for name in ('haiku', 'gpt4o-mini', 'gpt-4o-mini'):
-            self.assertNotIn(name, table)
+    def test_alias_table_is_the_guide_table(self):
+        self.assertEqual(
+            llm_providers.module_defaults('LLMGuide')['model_aliases'],
+            GUIDE_ALIASES,
+        )
 
     def test_aliases_apply_only_to_google_and_openrouter(self):
         resolve = llm_providers.resolve_model
@@ -74,11 +85,6 @@ class GuideProviderDefaultsTests(unittest.TestCase):
                     'ollama', 'qwen3:8b', [], config, 300, **GUIDE)
                 self.assertEqual(
                     request.get('reasoning_effort') == 'none', expected)
-
-    def test_bridge_does_not_use_llm_providers_yet(self):
-        source = (Path(__file__).resolve().parents[1]
-                  / 'llm_guide_bridge.py').read_text(encoding='utf-8')
-        self.assertNotIn('llm_providers', source)
 
 
 if __name__ == '__main__':
