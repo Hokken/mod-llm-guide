@@ -237,12 +237,18 @@ class ProviderRequestTests(unittest.TestCase):
                        'LLMGuide.OpenRouter.ReasoningExclude',
                        'LLMGuide.OpenRouter.MaxTokensMultiplier',
                        'LLMGuide.Anthropic.Thinking',
-                       'LLMGuide.Anthropic.MaxTokensMultiplier')
+                       'LLMGuide.Anthropic.MaxTokensMultiplier',
+                       'LLMGuide.TruncationRetryMaxTokens',
+                       'LLMGuide.EmptyAnswerRetry')
         }
         self.assertEqual(new_keys, {
             'LLMGuide.Model': '',
             'LLMGuide.OpenAICompatible.BaseUrl': '',
             'LLMGuide.OpenAICompatible.ApiKey': '',
+            'LLMGuide.OpenAICompatible.ReasoningEffort': '',
+            'LLMGuide.OpenAICompatible.ReasoningFormat': 'reasoning_effort',
+            'LLMGuide.TruncationRetryMaxTokens': '1600',
+            'LLMGuide.EmptyAnswerRetry': '1',
             'LLMGuide.OpenRouter.ReasoningEffort': '',
             'LLMGuide.OpenRouter.ReasoningExclude': '0',
             'LLMGuide.OpenRouter.MaxTokensMultiplier': '1',

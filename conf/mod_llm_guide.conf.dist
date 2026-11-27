@@ -442,6 +442,35 @@ LLMGuide.OpenAICompatible.BaseUrl =
 #
 LLMGuide.OpenAICompatible.ApiKey =
 
+#
+#   LLMGuide.OpenAICompatible.ReasoningEffort
+#       Optional reasoning switch for the server. Leave empty to send
+#       nothing and keep the server's default. "none" asks a hybrid model
+#       to answer without reasoning; other values (low, high, ...) are
+#       passed through without validation. How it is sent is chosen by
+#       OpenAICompatible.ReasoningFormat, because servers disagree.
+#       Format: an unquoted effort name supported by your server.
+#       Default: (empty)
+#
+LLMGuide.OpenAICompatible.ReasoningEffort =
+
+#
+#   LLMGuide.OpenAICompatible.ReasoningFormat
+#       How OpenAICompatible.ReasoningEffort is sent:
+#         reasoning_effort  top-level "reasoning_effort" (OpenAI style;
+#                           llama.cpp, vLLM, LM Studio)
+#         reasoning         {"reasoning": {"effort": ...}} (OpenRouter
+#                           style gateways)
+#         thinking          {"thinking": {"type": "disabled"}} (DeepSeek
+#                           style); only the effort "none" can be sent
+#       If the server rejects a "none" (or "disabled") request, the bridge
+#       retries once without it and remembers that for this server. A real
+#       effort is never dropped: the request fails and the bridge log names
+#       these settings.
+#       Default: reasoning_effort
+#
+LLMGuide.OpenAICompatible.ReasoningFormat = reasoning_effort
+
 ###############################################################################
 # OLLAMA SETTINGS [BRIDGE] (only needed if Provider = ollama)
 ###############################################################################
@@ -492,6 +521,33 @@ LLMGuide.Ollama.DisableThinking = 1
 #       Default: 300
 #
 LLMGuide.MaxTokens = 300
+
+#
+#   LLMGuide.TruncationRetryMaxTokens
+#       OpenAI-compatible providers (OpenAI, Google, OpenRouter, Ollama,
+#       openai_compatible): when a completion stops at its token limit, the
+#       bridge resends it once with double the budget, up to this cap. This
+#       applies to every completion: question routing and each answer
+#       round. A completion that is still cut off returns the usual "could
+#       not answer" error instead of a partial answer.
+#       Format: a whole token count; 0 turns the retry off.
+#       Default: 1600
+#
+LLMGuide.TruncationRetryMaxTokens = 1600
+
+#
+#   LLMGuide.EmptyAnswerRetry
+#       OpenAI-compatible providers: when an answer comes back without any
+#       text (empty, or only <think> reasoning wrappers), resend it once.
+#       Question routing is not retried, because an empty routing plan is a
+#       valid result. Each completion is retried at most once, whether it
+#       was cut off or empty. Leading <think>...</think> blocks are always
+#       removed from answers, and an answer with no text left is reported
+#       as an error, never sent as an empty whisper.
+#       Format: 0 (off) or 1 (on).
+#       Default: 1
+#
+LLMGuide.EmptyAnswerRetry = 1
 
 #
 #   LLMGuide.Temperature
