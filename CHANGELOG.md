@@ -1,5 +1,34 @@
 # Changelog
 
+### 2026-11-27 - Complete Answers From OpenAI-Compatible Providers
+
+Based on the reliability work FIocker proposed in PR #6, rebuilt on the
+shared provider layer so mod-llm-chatter can use it too.
+
+* **One retry for cut-off answers**: when an OpenAI, Google, OpenRouter, Ollama
+  or `openai_compatible` completion stops at its token limit, the bridge
+  resends it once with double the budget, up to
+  `LLMGuide.TruncationRetryMaxTokens` (default 1600; 0 turns it off). The
+  retry starts from the budget that was actually sent, after any automatic
+  parameter correction. This covers question routing and each answer round.
+* **One retry for empty answers**: an answer with no text (empty, whitespace
+  or only `<think>` reasoning) is resent once (`LLMGuide.EmptyAnswerRetry`,
+  default 1). Routing is not retried, because an empty routing plan is valid.
+  Each completion is retried at most once, and the retried attempt still
+  counts towards the request's token usage and deadline.
+* **No reasoning in whispers**: leading `<think>...</think>` blocks, repeated
+  ones and a stray `</think>` are removed from answers. An answer whose
+  reasoning never ended, or that is still incomplete after the retry, returns
+  the usual "could not answer" message instead of a partial or empty whisper.
+* **Reasoning switch for generic servers**:
+  `LLMGuide.OpenAICompatible.ReasoningEffort` (empty by default) with
+  `OpenAICompatible.ReasoningFormat` = `reasoning_effort`, `reasoning` or
+  `thinking` for the wire shape the server expects. A rejected
+  `none`/`disabled` request is retried once without it and remembered for
+  that server only; a real effort is never dropped.
+* No database changes. Existing requests are unchanged unless an answer is
+  cut off, empty or wrapped in reasoning.
+
 ### 2026-11-27 - Provider Settings Shared With mod-llm-chatter
 
 * **Anthropic works with current SDKs again**: the bridge's requirements allow

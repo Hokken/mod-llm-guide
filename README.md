@@ -29,6 +29,9 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history.
   reasoning and Anthropic thinking settings. Existing configurations keep
   working unchanged.
 - The Anthropic provider works with current Anthropic Python SDKs again.
+- Cut-off or empty answers from OpenAI-compatible providers are retried once,
+  `<think>` reasoning never reaches the player, and generic servers get a
+  configurable reasoning switch. Thanks to FIocker, whose PR #6 proposed these.
 
 ### September 2026 - Easier Model and Provider Switching
 
@@ -257,6 +260,20 @@ URL, the optional key and the standard request fields are sent. The model must
 support OpenAI-style tool/function calling. The bridge does not start while
 `LLMGuide.Model` or `LLMGuide.OpenAICompatible.BaseUrl` is empty. From a
 Docker bridge, use `host.docker.internal` for a server on the host machine.
+To ask a hybrid model to answer without reasoning, set
+`LLMGuide.OpenAICompatible.ReasoningEffort = none` and pick the wire shape
+your server expects with `OpenAICompatible.ReasoningFormat`:
+`reasoning_effort` (top-level, the default; llama.cpp, vLLM, LM Studio),
+`reasoning` (`{"reasoning": {"effort": "none"}}`, OpenRouter-style gateways)
+or `thinking` (`{"thinking": {"type": "disabled"}}`, DeepSeek style).
+
+Answers from OpenAI-compatible providers (OpenAI, Google, OpenRouter, Ollama,
+`openai_compatible`) are retried once when a completion stops at its token
+limit (budget doubled up to `LLMGuide.TruncationRetryMaxTokens`, 1600 by
+default) or, for answers, comes back with no text
+(`LLMGuide.EmptyAnswerRetry`). Leading `<think>...</think>` blocks are removed
+from answers. An answer that is still incomplete after the retry returns the
+usual "could not answer" message instead of a partial or empty whisper.
 
 For Ollama, first run `ollama pull <model>` on the Ollama host. A host-run
 bridge normally uses `http://localhost:11434`; a Docker bridge normally uses
@@ -594,6 +611,10 @@ Key settings in `mod_llm_guide.conf`:
 | `LLMGuide.Ollama.DisableThinking` | 1 | Send `reasoning_effort = none` to compatible local models |
 | `LLMGuide.OpenAICompatible.BaseUrl` | empty | Server URL used as written, usually ending in `/v1`; required for `openai_compatible` |
 | `LLMGuide.OpenAICompatible.ApiKey` | empty | Optional Bearer key for `openai_compatible` |
+| `LLMGuide.OpenAICompatible.ReasoningEffort` | empty | Empty sends nothing; `none` asks the server's model not to reason |
+| `LLMGuide.OpenAICompatible.ReasoningFormat` | reasoning_effort | `reasoning_effort`, `reasoning` or `thinking` wire shape |
+| `LLMGuide.TruncationRetryMaxTokens` | 1600 | Cap for the one retry of a cut-off completion; `0` turns it off |
+| `LLMGuide.EmptyAnswerRetry` | 1 | Retry an answer that comes back with no text once; `0` turns it off |
 | `LLMGuide.Database.Host` | localhost | Use `ac-database` for Docker |
 | `LLMGuide.Database.Name` | acore_characters | Characters database for requests and memories |
 | `LLMGuide.Database.WorldName` | acore_world | World database for game-data lookups; restart the bridge after changing |

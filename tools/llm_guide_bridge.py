@@ -46,6 +46,7 @@ from llm_compat import (
     create_anthropic_message,
     create_chat_completion,
     describe_model_compatibility,
+    strip_reasoning_wrappers,
 )
 # Provider request building shared verbatim with mod-llm-chatter.
 from llm_providers import (
@@ -54,10 +55,14 @@ from llm_providers import (
     anthropic_request_options,
     build_compatible_chat_request,
     compatible_reasoning_token_multiplier,
+    describe_openai_compatible_reasoning,
+    extract_chat_text,
     openai_compatible_client_kwargs,
     openai_compatible_target_error,
+    openai_compatible_target_scope,
     openrouter_headers,
     resolve_model,
+    warn_unsendable_openai_compatible_reasoning,
 )
 
 
@@ -377,6 +382,13 @@ class LLMBridge:
             config, "LLMGuide.Ollama.DisableThinking", 1
         ) == 1
         self.max_tokens = get_config_int(config, "LLMGuide.MaxTokens", 300)
+        # OpenAI-compatible answers: one retry when a completion is cut
+        # off (budget doubled up to this cap; 0 = off) or, for answers
+        # only, comes back empty (EmptyAnswerRetry = 0 turns that off).
+        self.truncation_retry_max_tokens = max(0, get_config_int(
+            config, "LLMGuide.TruncationRetryMaxTokens", 1600))
+        self.empty_answer_retry = get_config_int(
+            config, "LLMGuide.EmptyAnswerRetry", 1) == 1
         self.temperature = get_config_float(config, "LLMGuide.Temperature", 0.7)
         self.system_prompt = get_config_value(config, "LLMGuide.SystemPrompt",
             "You are a helpful WoW guide. Be concise.")
@@ -1184,6 +1196,11 @@ class LLMBridge:
                     ) else "none" if round_num == max_tool_rounds
                     else "auto"
                 )
+            # One retry at most when an answer is cut off at the token
+            # limit or comes back empty; the retried response's usage is
+            # still counted. Routing keeps empty answers: an empty tool
+            # plan is a valid routing result.
+            discarded = []
             response = create_chat_completion(
                 invoke_chat_completion,
                 request_kwargs,
@@ -1196,12 +1213,22 @@ class LLMBridge:
                         prefix=CONFIG_PREFIX,
                     )
                 ),
+                target_scope=openai_compatible_target_scope(
+                    compatible_provider, self.config, prefix=CONFIG_PREFIX
+                ),
+                length_retry_max_tokens=(
+                    self.truncation_retry_max_tokens or None
+                ),
+                retry_empty=self.empty_answer_retry and not routing,
+                on_discarded=discarded.append,
             )
 
+            for usage in [getattr(r, "usage", None) for r in discarded] + [
+                    getattr(response, "usage", None)]:
+                total_tokens += int(
+                    getattr(usage, "total_tokens", 0) or 0
+                )
             usage = getattr(response, "usage", None)
-            total_tokens += int(
-                getattr(usage, "total_tokens", 0) or 0
-            )
             details = getattr(usage, "prompt_tokens_details", None)
             cached = getattr(details, "cached_tokens", None)
             if isinstance(cached, int):
@@ -1247,8 +1274,14 @@ class LLMBridge:
                         "content": result
                     })
             else:
-                # No more tool calls - return final text response
-                text = message.content or ""
+                # No more tool calls - return final text response, without
+                # any leading provider reasoning wrappers. Nothing left
+                # (empty, or reasoning that never ended) is no answer.
+                text = strip_reasoning_wrappers(
+                    extract_chat_text(response, "guide answer"))
+                if text is None:
+                    raise ValueError(
+                        "Provider did not return a complete answer")
                 return text, total_tokens, tools_were_used
 
         # If we hit max rounds, return whatever we have
@@ -1654,6 +1687,15 @@ class LLMBridge:
                     self.config, prefix=CONFIG_PREFIX
                 )["base_url"]),
             )
+            # An unsendable setting is reported by the shared warning,
+            # which request building reuses, so it is logged only once.
+            if not warn_unsendable_openai_compatible_reasoning(
+                    self.config, prefix=CONFIG_PREFIX):
+                _, reasoning = describe_openai_compatible_reasoning(
+                    self.config, prefix=CONFIG_PREFIX
+                )
+                if reasoning:
+                    logger.info("OpenAI-compatible reasoning: %s", reasoning)
         if self.provider in (
             "openai", "google", "openrouter", "ollama", "openai_compatible"
         ):
