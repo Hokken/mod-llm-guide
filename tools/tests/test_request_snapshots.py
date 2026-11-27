@@ -15,6 +15,7 @@ import os
 import sys
 import time
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
@@ -110,6 +111,16 @@ class RecordingTransport:
         return httpx.Response(200, json=completion_body(body['model']))
 
 
+@contextmanager
+def isolated_sdk_environment():
+    """Hide OPENAI_* overrides of endpoints and headers from the SDK."""
+    with patch.dict(os.environ):
+        for name in list(os.environ):
+            if name.upper().startswith('OPENAI_'):
+                del os.environ[name]
+        yield
+
+
 def make_bridge(config):
     bridge = LLMBridge(dict(config))
     bridge.deadline = time.monotonic() + 60
@@ -121,12 +132,16 @@ def send(bridge, transport, routing):
     real_client = openai.OpenAI
 
     def client_factory(**kwargs):
+        # trust_env=False: no proxy or certificate settings from the
+        # environment can reach the mock transport.
         kwargs['http_client'] = httpx.Client(
-            transport=httpx.MockTransport(transport)
+            transport=httpx.MockTransport(transport),
+            trust_env=False,
         )
         return real_client(**kwargs)
 
-    with patch.object(openai, 'OpenAI', client_factory):
+    with isolated_sdk_environment(), \
+            patch.object(openai, 'OpenAI', client_factory):
         return bridge.call_llm(
             'hello', 'Snapshot system prompt.', routing=routing,
         )

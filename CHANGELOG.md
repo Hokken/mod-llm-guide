@@ -1,5 +1,17 @@
 # Changelog
 
+### 2026-11-27 - Shared Provider Request Builder (Not Used Yet)
+
+* **Groundwork only**: `tools/llm_providers.py`, mod-llm-chatter's provider
+  request builder, now ships in the guide as an identical copy, kept in sync
+  by the mirror test. The bridge does not use it yet; its guide settings
+  already match the guide's current fallbacks (Google output multiplier 1,
+  model aliases only for Google and OpenRouter).
+* **Tests**: the request snapshot test now ignores `OPENAI_*` environment
+  overrides and proxy settings, so a contributor's shell cannot change the
+  recorded requests.
+* No behaviour, configuration or database changes.
+
 ### 2026-11-27 - Shared Model Compatibility Layer
 
 * **Same compatibility rules as mod-llm-chatter**: `tools/llm_compat.py` is
